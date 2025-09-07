@@ -1,0 +1,161 @@
+package edu.usi.cs358.labs.Week3_Lab1;
+import java.util.Scanner;
+
+/** Lab01 – Campus Utilities Suite (author, date) */
+
+
+
+
+public class Week3_Lab1 {
+
+    final double TAX_RATE = 0.07;
+    static final int BOILING_F = 212;
+    static final double SCORE1 = 100;
+    static final double SCORE2 = 95;
+    final int NUMBER = 2;
+
+    public static void profileFunc()
+    {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Please enter first name." + "\n");
+        String firstName = scanner.nextLine();
+        System.out.print("Please enter last name." + "\n");
+        String lastName = scanner.nextLine();
+        String initialsoutput = firstName.charAt(0) + "." + lastName.charAt(0) + ".";
+        System.out.print("Initials: " + initialsoutput + "\n");
+        System.out.print("Full Name: " + firstName + " " + lastName + "\n");
+        System.out.print("Name length: " + (firstName.length() + lastName.length()) + "\n");
+        final double scoreAverage = ((SCORE1 + SCORE2)/2);
+        System.out.print("Score Average: " + Double.toString(scoreAverage) + "\n");
+        final double boilingFCelcius = ((BOILING_F - 32) / 1.8);
+        System.out.print("Temperature (Celcius): " + Double.toString(boilingFCelcius) + "\n");
+        scanner.close();
+    }
+
+    public static void grosspayFunc()
+    {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Please enter the number of hours.\n");
+        double hours = scanner.nextDouble();
+        System.out.print("Please enter the pay rate.\n");
+        double payRate = scanner.nextDouble();
+        double outputPay;
+        if(hours <= 40)
+        {
+            outputPay = hours * payRate;
+        }
+        else
+        {
+            outputPay = 40 * payRate + (hours - 40) * 1.5 * payRate;
+        }
+        double outputRoundedPay = Math.round(outputPay * 100.0) / 100.0;
+        System.out.print("outputRoundedPay: $" + Double.toString(outputRoundedPay) + "\n");
+
+
+        scanner.close();
+    }
+
+    public static void checkoutFunc()
+    {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Please enter item name.\n");
+        String itemName = scanner.nextLine();
+        System.out.print("Please enter item price.\n");
+        double price = scanner.nextDouble();
+        double itemTax = price * 0.07;
+        double itemTotal = price + itemTax;
+        System.out.print("Tax: $" + Double.toString(itemTax) + "\n");
+        System.out.print("Total Cost: $" + Double.toString((Math.round(itemTotal * 100.0) / 100.0)) + "\n");
+
+
+        scanner.close();
+    }
+
+    public static void spherecalculatorFunc()
+    {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Please enter diameter.\n");
+        double diameter = scanner.nextDouble();
+        double radius = diameter / 2;
+        double voutput = (4.0 / 3.0) * Math.PI * Math.pow(radius, 2);
+        System.out.print("Result: " + voutput + "\n");
+
+
+
+        scanner.close();
+    }
+
+    public static void mpgFunc()
+    {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Please enter miles.\n");
+        double miles = scanner.nextDouble();
+        System.out.print("Please enter gallons.\n");
+        double gallons = scanner.nextDouble();
+        while(1==1)
+        {
+            if(gallons <= 0)
+            {
+                System.out.print("Please enter a value greater than 0.\n");
+            }
+            else
+            {
+                System.out.print("Result: " + Double.toString((miles/gallons)) + "\n");
+                break;
+            }
+        }
+
+
+        scanner.close();
+    }
+
+    public static void main(String[] args)
+    {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("1. Profile\n");
+        System.out.print("2. Gross Pay\n");
+        System.out.print("3. Checkout\n");
+        System.out.print("4. Sphere Calculator\n");
+        System.out.print("5. Miles Per Gallon\n");
+        System.out.print("0. Exit\n");
+
+
+
+        int userInput1 = scanner.nextInt();
+        int endMenu = 0;
+        while(1==1)
+        {
+            switch(userInput1)
+            {
+
+                case 1:
+                    profileFunc();
+                    break;
+                case 2:
+                    grosspayFunc();
+                    break;
+                case 3:
+                    checkoutFunc();
+                    break;
+                case 4:
+                    spherecalculatorFunc();
+                    break;
+                case 5:
+                    mpgFunc();
+                    break;
+                case 0:
+                    endMenu = 1;
+                    break;
+            }
+            if(endMenu == 1)
+            {
+                break;
+            }
+        }
+
+        scanner.close();
+
+
+    }
+
+}
